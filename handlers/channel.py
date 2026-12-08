@@ -1,7 +1,7 @@
 import logging
 from aiogram import Router
 from aiogram.types import ChatMemberUpdated
-from aiogram.filters import ChatMemberUpdatedFilter, MEMBER, LEFT, KICKED
+from aiogram.filters import ChatMemberUpdatedFilter, JOIN_TRANSITION, LEAVE_TRANSITION
 from sqlalchemy import select
 from config.settings import settings
 from database.session import async_session
@@ -12,7 +12,7 @@ from models.models import InviteLink
 log = logging.getLogger(__name__)
 router = Router()
 
-@router.chat_member(ChatMemberUpdatedFilter(~MEMBER >> MEMBER))
+@router.chat_member(ChatMemberUpdatedFilter(JOIN_TRANSITION))
 async def on_join(event: ChatMemberUpdated):
     if event.chat.id != settings.channel_id:
         return
@@ -32,7 +32,7 @@ async def on_join(event: ChatMemberUpdated):
         except Exception:
             pass
 
-@router.chat_member(ChatMemberUpdatedFilter(MEMBER >> (LEFT | KICKED)))
+@router.chat_member(ChatMemberUpdatedFilter(LEAVE_TRANSITION))
 async def on_leave(event: ChatMemberUpdated):
     if event.chat.id != settings.channel_id:
         return
