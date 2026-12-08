@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Dashboard</h2><div class="grid">
+<div class="card"><h3>Ümumi istifadəçilər</h3><p>{{total}}</p></div><div class="card"><h3>Aktiv VIP</h3><p>{{active}}</p></div>
+<div class="card"><h3>Gözləyən ödənişlər</h3><p>{{pending}}</p></div><div class="card"><h3>Bitmiş üzvlər</h3><p>{{expired}}</p></div>
+<div class="card"><h3>Bu ay təsdiqlənmiş</h3><p>{{month_pay}}</p></div><div class="card"><h3>Ümumi gəlir</h3><p>{{revenue}} AZN</p></div></div>
+<h3>Yaxın 7 gündə bitəcək</h3><table><tr><th>İstifadəçi</th><th>Bitmə</th></tr>{% for s in expiring %}<tr><td>{{users_map[s.user_id].full_name if s.user_id in users_map else s.user_id}} ({{users_map[s.user_id].telegram_id if s.user_id in users_map else ''}})</td><td>{{fmt(s.ends_at)}}</td></tr>{% else %}<tr><td colspan="2">Yoxdur</td></tr>{% endfor %}</table>
+<h3>Son əməliyyatlar</h3><table><tr><th>ID</th><th>İstifadəçi</th><th>Məbləğ</th><th>Status</th><th>Tarix</th></tr>{% for p in recent %}<tr><td>{{p.transaction_id}}</td><td>{{users_map[p.user_id].full_name if p.user_id in users_map else ''}}</td><td>{{p.amount}} AZN</td><td>{{p.status}}</td><td>{{fmt(p.created_at)}}</td></tr>{% endfor %}</table>{% endblock %}

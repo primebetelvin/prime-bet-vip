@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Ödənişlər</h2>
+<form method="get"><select name="status"><option value="">Hamısı</option><option value="pending">Gözləmədə</option><option value="approved">Təsdiqlənib</option><option value="rejected">Rədd edilib</option></select><button>Filtr</button></form>
+<table><tr><th>Əməliyyat</th><th>İstifadəçi</th><th>Məbləğ</th><th>Status</th><th>Tarix</th><th>Qəbz / Əməliyyat</th></tr>
+{% for p in payments %}<tr><td>{{p.transaction_id}}</td><td>{{users_map[p.user_id].full_name if p.user_id in users_map else ''}}<br><span class="muted">{{users_map[p.user_id].telegram_id if p.user_id in users_map else ''}}</span></td><td>{{p.amount}} AZN</td><td>{{p.status}}</td><td>{{fmt(p.created_at)}}</td>
+<td><a href="/admin/receipt/{{p.id}}" style="color:#d4af37">Qəbzə bax (Telegrama göndər)</a>
+{% if p.status=='pending' %}<form method="post" action="/admin/payments/{{p.id}}/approve" style="display:inline"><input type="hidden" name="csrf" value="{{csrf}}"><button>Təsdiqlə</button></form>
+<form method="post" action="/admin/payments/{{p.id}}/reject" style="display:inline"><input type="hidden" name="csrf" value="{{csrf}}"><input name="reason" placeholder="Rədd səbəbi" required><button class="danger">Rədd et</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

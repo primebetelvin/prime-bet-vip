@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Sistem ayarları</h2><form method="post" action="/admin/settings"><input type="hidden" name="csrf" value="{{csrf}}">
+<p>Qiymət (AZN)<br><input name="price_azn" type="number" step="0.01" value="{{price}}"></p>
+<p>Müddət (gün)<br><input name="subscription_days" type="number" value="{{days}}"></p>
+<p>Kart<br><input name="payment_card" value="{{card}}" style="width:100%"></p>
+<p>Kart sahibi<br><input name="payment_cardholder" value="{{holder}}" style="width:100%"></p>
+<button>Yadda saxla</button></form><p class="muted">Qeyd: kart məlumatları həm .env, həm paneldən idarə olunur — paneldəki dəyər üstünlük təşkil edir.</p>{% endblock %}

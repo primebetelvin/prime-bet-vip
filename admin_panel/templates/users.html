@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>İstifadəçilər</h2>
+<form method="get"><input name="q" value="{{q}}" placeholder="Telegram ID / username / ad"><select name="status"><option value="">Hamısı</option><option value="active">Aktiv</option><option value="expired">Bitmiş</option><option value="pending">Gözləmədə</option></select><button>Axtar</button></form>
+<h3>Əl ilə istifadəçi əlavə et</h3><form method="post" action="/admin/users/add"><input type="hidden" name="csrf" value="{{csrf}}"><input name="telegram_id" placeholder="Telegram ID" required><input name="full_name" placeholder="Ad soyad"><input name="days" type="number" value="30"><button>Əlavə et</button></form>
+<table><tr><th>Telegram ID</th><th>Ad</th><th>Username</th><th>Status</th><th>Bitmə</th><th>Əməliyyat</th></tr>
+{% for u in users %}<tr><td>{{u.telegram_id}}</td><td>{{u.full_name}}</td><td>@{{u.username or '-'}}</td><td>{{subs[u.id].status if subs.get(u.id) else 'Yoxdur'}}</td><td>{{fmt(subs[u.id].ends_at) if subs.get(u.id) else '-'}}</td>
+<td><form method="post" action="/admin/users/{{u.telegram_id}}/extend" style="display:inline"><input type="hidden" name="csrf" value="{{csrf}}"><input name="days" type="number" value="30" style="width:60px"><button>Uzat</button></form>
+<form method="post" action="/admin/users/{{u.telegram_id}}/kick" style="display:inline" onsubmit="return confirm('Çıxarılsın?')"><input type="hidden" name="csrf" value="{{csrf}}"><button class="danger">Çıxar</button></form></td></tr>{% endfor %}</table>{% endblock %}
